@@ -168,21 +168,28 @@ is encountered.
 There are a few to choose from! Use the one that suits your
 needs best :D
 
-## use `fs.mkdir(path, {recursive: true}, cb)` if:
+## use Node.js `fs.mkdir` or `fs.promises.mkdir` with `recursive: true` if:
 
 - You wish to optimize performance even at the expense of other
   factors.
-- You don't need to know the first dir created.
+- If you need the first directory created, you're using a version
+  that reports it. Node.js added that result in v12.17.0 and
+  v13.11.0. Both callback-based [`fs.mkdir`][node-mkdir] and
+  [`fs.promises.mkdir`][node-mkdir-promise] report it on current
+  Node.js versions when `recursive` is true.
 - You are ok with getting `ENOENT` as the error when some other
   problem is the actual cause.
 - You can limit your platforms to Node.js v10.12 and above.
-- You're ok with using callbacks instead of promises.
 - You don't need/want a CLI.
 - You don't need to override the `fs` methods in use.
 
+[node-mkdir]: https://nodejs.org/api/fs.html#fsmkdirpath-options-callback
+[node-mkdir-promise]: https://nodejs.org/api/fs.html#fspromisesmkdirpath-options
+
 ## use this module (mkdirp 1.x or 2.x) if:
 
-- You need to know the first directory that was created.
+- You need a consistent first-created-directory result on Node.js
+  versions whose native implementation can’t report it.
 - You wish to use the native implementation if available, but
   fall back when it's not.
 - You prefer promise-returning APIs to callback-taking APIs.
