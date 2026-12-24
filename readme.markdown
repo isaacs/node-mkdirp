@@ -172,7 +172,8 @@ needs best :D
 
 - You wish to optimize performance even at the expense of other
   factors.
-- You don't need to know the first dir created.
+- You're happy to take the first dir created from the callback's
+  second argument, or from the return value of the sync call.
 - You are ok with getting `ENOENT` as the error when some other
   problem is the actual cause.
 - You can limit your platforms to Node.js v10.12 and above.
@@ -182,7 +183,8 @@ needs best :D
 
 ## use this module (mkdirp 1.x or 2.x) if:
 
-- You need to know the first directory that was created.
+- You want the first directory created from a promise-returning
+  API.
 - You wish to use the native implementation if available, but
   fall back when it's not.
 - You prefer promise-returning APIs to callback-taking APIs.
